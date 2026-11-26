@@ -1,0 +1,510 @@
+/* ==========================================================
+   1. VARIABLES : les couleurs et polices sont définies une
+   seule fois ici. Change une valeur, tout le site suit.
+   ========================================================== */
+:root {
+  --craie: #F5F8F1;        /* fond de page */
+  --bordeaux: #390b20;        /* vert foncé */
+  --bonbon: #c478b6;      /* vert moyen */
+  --sauge: #DCE7D2;        /* vert très clair */
+  --encre: #391f32;        /* texte */
+  --surligneur: #be1f72;   /* jaune */
+
+  --titres: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --texte: "Barlow", "Helvetica Neue", Arial, sans-serif;
+
+  --largeur: 1080px;
+  --marge: clamp(1.25rem, 5vw, 3rem);
+}
+
+/* ==========================================================
+   2. BASE
+   ========================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;   /* défilement fluide vers les ancres */
+  scroll-padding-top: 5rem;  /* évite que le menu cache le titre */
+}
+
+body {
+  margin: 0;
+  font-family: var(--texte);
+  font-size: 1.125rem;
+  line-height: 1.65;
+  color: var(--encre);
+  background: var(--craie);
+}
+
+h1, h2, h3 {
+  font-family: var(--titres);
+  font-weight: 700;
+  line-height: 1;
+  margin: 0 0 1.25rem;
+  color: var(--sapin);
+}
+
+h2 { font-size: clamp(2.2rem, 5vw, 3.4rem); }
+h3 { font-size: 1.9rem; }
+
+p { margin: 0 0 1rem; }
+
+a {
+  color: var(--sapin);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--feuille);
+  outline-offset: 3px;
+}
+
+.conteneur {
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 0 var(--marge);
+}
+
+.bloc {
+  padding: clamp(3.5rem, 9vw, 7rem) 0;
+}
+
+.deux-colonnes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.chapeau {
+  font-size: 1.3rem;
+  line-height: 1.55;
+}
+
+/* Le mot mis en évidence (ta classe "evidence") */
+.evidence {
+  background-color: var(--surligneur);
+  color: var(--encre);
+  font-weight: 600;
+  padding: 0 0.2em;
+  border-radius: 3px;
+}
+
+/* ==========================================================
+   3. BARRE DU HAUT, PROGRESSION, BOUTONS
+   ========================================================== */
+.progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--feuille);
+  transform-origin: left;
+  transform: scaleX(var(--p, 0));
+  z-index: 20;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+  top: 0;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 30;
+  padding: 0.5rem 1rem;
+  background: var(--surligneur);
+  color: var(--encre);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 0.75rem var(--marge);
+  background: rgba(245, 248, 241, 0.88);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(20, 32, 26, 0.1);
+}
+
+.logo {
+  font-family: var(--titres);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--sapin);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.topbar nav {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+}
+
+.topbar nav a {
+  position: relative;
+  padding: 0.25rem 0;
+  color: var(--encre);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* Le soulignement qui "se dessine" au survol et pour la section active */
+.topbar nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 3px;
+  background: var(--sapin);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.topbar nav a:hover::after,
+.topbar nav a.actif::after {
+  transform: scaleX(1);
+}
+
+.bouton {
+  display: inline-block;
+  padding: 0.9rem 1.7rem;
+  background: var(--sapin);
+  color: var(--craie);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.bouton:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(30, 74, 43, 0.28);
+}
+.bouton:active {
+  transform: translateY(0);
+}
+
+/* ==========================================================
+   4. ACCUEIL
+   ========================================================== */
+.hero {
+  padding-top: clamp(2.5rem, 7vw, 5rem);
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.hero .conteneur {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: clamp(3.4rem, 10vw, 7rem);
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+}
+
+.hero-texte p {
+  max-width: 34rem;
+}
+
+.hero-visuel {
+  padding: clamp(1.5rem, 4vw, 3rem);
+  background: var(--sauge);
+  border-radius: 2.5rem 2.5rem 7rem 2.5rem;
+}
+.hero-visuel img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 26rem;
+  object-fit: contain;
+}
+
+/* La seule animation "automatique" du site : l'arrivée de l'accueil */
+@keyframes monter {
+  from { opacity: 0; transform: translateY(1.5rem); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes entrer {
+  from { opacity: 0; transform: translateX(2rem); }
+  to   { opacity: 1; transform: none; }
+}
+
+.hero-texte > * {
+  animation: monter 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.hero-texte > :nth-child(2) { animation-delay: 0.1s; }
+.hero-texte > :nth-child(3) { animation-delay: 0.2s; }
+.hero-texte > :nth-child(4) { animation-delay: 0.3s; }
+
+.hero-visuel {
+  animation: entrer 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) 0.15s both;
+}
+
+/* ==========================================================
+   5. CONSEILS
+   ========================================================== */
+.conseils-liste {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem;
+}
+.conseils-liste li {
+  padding-top: 1rem;
+  border-top: 4px solid var(--feuille);
+  font-size: 1.25rem;
+  line-height: 1.45;
+}
+
+/* ==========================================================
+   6. ROUTINES (bande mauve foncée)
+   ========================================================== */
+.band-sapin {
+  background: var(--sapin);
+  color: var(--craie);
+}
+.band-sapin h2,
+.band-sapin h3 {
+  color: var(--craie);
+}
+.band-sapin :focus-visible {
+  outline-color: var(--surligneur);
+}
+
+.routines-grille {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 2.5rem;
+  margin-top: 2.5rem;
+}
+
+.routine p {
+  margin: 0;
+}
+.routine strong {
+  color: var(--surligneur);
+}
+
+/* La semaine : 7 cases, les jours d'entraînement sont jaunes */
+.semaine {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.35rem;
+  max-width: 20rem;
+  margin-bottom: 1.1rem;
+}
+
+.jour {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(245, 248, 241, 0.78);
+  border: 2px solid rgba(245, 248, 241, 0.3);
+  border-radius: 8px;
+  transition: background-color 0.45s ease, border-color 0.45s ease, color 0.45s ease;
+}
+
+.jour.on {
+  background: var(--surligneur);
+  border-color: var(--surligneur);
+  color: var(--encre);
+}
+
+/* Avant d'apparaître à l'écran, les jours sont vides (uniquement si JavaScript marche) */
+.js .routines:not(.visible) .jour.on {
+  background: transparent;
+  border-color: rgba(245, 248, 241, 0.3);
+  color: rgba(245, 248, 241, 0.78);
+}
+
+/* Ils se remplissent l'un après l'autre */
+.jour:nth-child(1) { --n: 0; }
+.jour:nth-child(2) { --n: 1; }
+.jour:nth-child(3) { --n: 2; }
+.jour:nth-child(4) { --n: 3; }
+.jour:nth-child(5) { --n: 4; }
+.jour:nth-child(6) { --n: 5; }
+.jour:nth-child(7) { --n: 6; }
+
+.routines.visible .jour {
+  transition-delay: calc(var(--n) * 110ms + 200ms);
+}
+
+/* ==========================================================
+   7. NUTRITION (bande vert clair)
+   ========================================================== */
+.band-sauge {
+  background: var(--sauge);
+}
+
+.nutri-liste {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+.nutri-liste li {
+  padding: 1rem 0;
+  border-top: 1px solid rgba(20, 32, 26, 0.2);
+}
+
+/* ==========================================================
+   8. EXERCICES
+   ========================================================== */
+.exercices h3 {
+  margin-top: 1rem;
+}
+
+.exos {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+}
+.exos li {
+  padding: 0.9rem 0 0.9rem 1rem;
+  border-top: 1px solid rgba(20, 32, 26, 0.15);
+  border-left: 4px solid transparent;
+  transition: border-color 0.25s ease, padding-left 0.25s ease;
+}
+.exos li:hover {
+  border-left-color: var(--feuille);
+  padding-left: 1.3rem;
+}
+
+.exos .nom {
+  display: block;
+  font-family: var(--titres);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  color: var(--sapin);
+}
+
+/* ==========================================================
+   9. MOTIVATION, CONTACT, PIED DE PAGE
+   ========================================================== */
+.fin {
+  background: #fff;
+}
+
+.citation {
+  font-family: var(--titres);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  line-height: 1.1;
+  color: var(--feuille);
+}
+
+.band-jaune {
+  background: var(--surligneur);
+}
+.band-jaune h2 {
+  color: var(--encre);
+}
+.band-jaune p {
+  margin: 0;
+}
+.band-jaune .bouton {
+  background: var(--encre);
+}
+.band-jaune :focus-visible {
+  outline-color: var(--encre);
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+}
+
+.pied {
+  padding: 2rem 0;
+  background: var(--encre);
+  color: rgba(245, 248, 241, 0.8);
+  font-size: 0.95rem;
+}
+.pied p {
+  margin: 0;
+  max-width: 44rem;
+}
+
+/* Bouton "haut de page" : apparaît quand on a beaucoup défilé */
+.haut {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  width: 3rem;
+  height: 3rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--sapin);
+  color: var(--craie);
+  font-size: 1.3rem;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(1rem);
+  transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s, background-color 0.2s ease;
+}
+.haut.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.haut:hover {
+  background: var(--feuille);
+}
+
+/* ==========================================================
+   10. TÉLÉPHONE ET TABLETTE
+   ========================================================== */
+@media (max-width: 800px) {
+  .hero .conteneur,
+  .deux-colonnes {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-visuel {
+    max-width: 22rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+  .topbar nav {
+    width: 100%;
+  }
+}
+
+/* Pour les personnes qui ont désactivé les animations sur leur appareil */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

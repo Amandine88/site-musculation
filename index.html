@@ -1,108 +1,242 @@
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Apprendre la musculation pour les femmes</title>
-    <link rel="stylesheet" href="gym.css">
-</head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conseils, routines d'entraînement et nutrition pour débuter la musculation.">
+  <meta name="theme-color" content="#1E4A2B">
+  <title>Apprendre la musculation</title>
 
+  <!-- Polices : Barlow Condensed (titres) et Barlow (texte) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Indique au CSS que JavaScript fonctionne (pour les animations) -->
+  <script>document.documentElement.classList.add('js');</script>
+</head>
 <body>
 
-    <header>
-        <h1>La musculation pour les femmes</h1>
-        <p>Bonjour, je m'appelle Amandine et je suis passionnée par la musculation. Sur ce site, vous
-        trouverez des conseils, des routines d'entraînement et des informations sur la nutrition pour vous aider à
-        atteindre vos objectifs de fitness </p>
+  <!-- Barre de progression de lecture (remplie par le script en bas de page) -->
+  <div class="progress" id="progress" aria-hidden="true"></div>
 
-        <nav>
-            <a href="#conseils">Conseils</a>
-            <a href="#routines">Routines</a>
-            <a href="#nutrition">Nutrition</a>
-            <a href="#exercices">Exercices</a>
-        </nav>
-    </header>
+  <a class="skip" href="#contenu">Aller au contenu</a>
 
-    <main>
-        <section id="conseils">
-            <h2>Conseils pour débutants</h2>
-            <ul>
-                <li>Commencez par des exercices de base.</li>
-                <li>Échauffez-vous avant chaque séance.</li>
-                <li>Augmentez progressivement l'intensité de vos entraînements.</li>
-                <li>Assurez-vous de bien vous reposer entre les séances.</li>
-                <li>Ne négligez pas la marche inclinée en fin de séance.</li>
-            </ul>
-        </section>
-        <section id="routines">
-            <h2>Routines d'entraînement</h2>
-            <p>Voici quelques routines d'entraînement que vous pouvez suivre :</p>
-            <ol>
-                <li>Routine pour débutants : 3 jours par semaine, en alternant les groupes musculaires.</li>
-                <li>Routine intermédiaire : 4 jours par semaine, en incluant des exercices de résistance et de cardio.
-                </li>
-                <li>Routine avancée : 5 jours par semaine, avec des exercices plus complexes et des charges plus
-                    lourdes.
-                </li>
-            </ol>
-        </section>
-        <section id="nutrition">
-            <h2>Nutrition</h2>
-            <p>Une alimentation équilibrée est essentielle pour vos efforts.</p>
-            <p>Assurez-vous de consommer suffisamment de protéines, de glucides et de graisses saines pour favoriser la
-            récupération musculaire et la croissance.</p>
-        <p>Voici quelques conseils nutritionnels :</p>
-        <ul>
-            <li>Incluez des sources de protéines maigres dans vos repas, comme le poulet, le poisson, les œufs et les
-                légumineuses.</li>
-            <li> Consommez des glucides complexes, tels que les céréales complètes, les légumes et les fruits, pour
-                fournir de l'énergie à votre corps.</li>
-            <li>Ne négligez pas les graisses saines, comme celles provenant des avocats, des noix et de l'huile d'olive,
-                qui sont importantes pour la santé générale et la production d'hormones.</li>
+  <header class="topbar">
+    <a class="logo" href="#accueil">Apprendre la musculation</a>
+    <nav aria-label="Navigation principale">
+      <a href="#conseils">Conseils</a>
+      <a href="#routines">Routines</a>
+      <a href="#nutrition">Nutrition</a>
+      <a href="#exercices">Exercices</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="contenu">
+
+    <!-- ACCUEIL -->
+    <section class="bloc hero" id="accueil">
+      <div class="conteneur">
+        <div class="hero-texte">
+          <h1>Apprendre la musculation</h1>
+          <p class="chapeau">Bonjour, je m'appelle Amandine et je suis passionnée par la musculation. Sur ce site, vous trouverez des conseils, des routines d'entraînement et des informations sur la nutrition pour vous aider à atteindre vos objectifs de fitness.</p>
+          <p>N'hésitez pas à explorer les différentes sections du site pour en savoir plus sur la musculation et comment l'intégrer dans votre vie quotidienne.</p>
+          <a class="bouton" href="#exercices">Découvrez des exercices concrets</a>
+        </div>
+
+        <div class="hero-visuel">
+          <!-- ⚠️ Remplace silhouette.png par le nom de TON fichier image -->
+          <img src="marcuesbo-pilates-3109925 copy.svg" alt="Silhouette noire d'une femme faisant un exercice de gainage">
+        </div>
+      </div>
+    </section>
+
+    <!-- CONSEILS -->
+    <section class="bloc conseils" id="conseils">
+      <div class="conteneur">
+        <h2>Conseils pour débutants</h2>
+        <ul class="conseils-liste">
+          <li>Commencez par des exercices de base pour renforcer vos muscles.</li>
+          <li>Assurez-vous de vous échauffer avant chaque séance d'entraînement.</li>
+          <li>Écoutez votre corps et ne forcez pas si vous ressentez de la douleur.</li>
         </ul>
-        </section>
-        <section id="exercices">
-            <h2>Exercices concrets</h2>
-            <p>Voici quelques exercices concrets que vous pouvez intégrer à votre routine de musculation :</p>
-            <ul>
-                <li>Squats : un excellent exercice pour renforcer les jambes et les fessiers.</li>
-                <li>Hip Thrusts : cible les muscles fessiers et améliore la force du bas du corps.</li>
-                <li>Fentes : un exercice efficace pour tonifier les jambes et les fessiers.</li>
-                <li>Abductions de la hanche : renforce les muscles fessiers et améliore la stabilité des hanches.</li>
-            </ul>
-            <p>Et pour compléter voici les exercices que je vous recommande pour des bras tonifiés et un dos tracés :</p>
-            <ul>
-                <li>Curl à la poulie : un exercice efficace pour renforcer les biceps. </li>
-                <li>Curl haltères sur un banc incliné : cible les biceps.</li>
-                <li>Lat pull-down : cible les muscles du dos et améliore la posture.</li>
-                <li>Face pull : un exercice efficace pour renforcer les muscles de l'épaule et du dos.
-                <li>Tirage horizontal : un exercice complet pour travailler les muscles du dos et améliorer la posture.</li>
-                </li>Lombaire : un exercice pour renforcer les muscles du bas du dos et améliorer la stabilité de la colonne
-                vertébrale.</li>
-            </ul>
+      </div>
+    </section>
 
-    </main>
+    <!-- ROUTINES -->
+    <section class="bloc band-sapin routines" id="routines">
+      <div class="conteneur">
+        <h2>Routines d'entraînement</h2>
+        <p>Voici quelques routines d'entraînement que vous pouvez suivre :</p>
 
-    <p>En suivant ces conseils et <em>restant motivé</em>, vous pourrez progresser dans votre parcours de
-        musculation et atteindre vos objectifs de fitness. N'oubliez pas que la patience et la persévérance sont
-        essentielles pour obtenir des résultats durables.</p>
-    <p>Bonne chance dans votre aventure de musculation et profitez de chaque étape du processus !</p>
-    <a><img src="marcuesbo-pilates-3109925 copy.svg" alt="silhouette de personne faisant du sport"> </a>
-    <p>Pour plus d'informations et de conseils, n'hésitez pas à consulter les ressources en ligne, à rejoindre des
-        forums de musculation et à suivre des professionnels du fitness sur les réseaux sociaux. Vous y trouverez
-        une mine d'informations et de soutien pour vous aider à atteindre vos objectifs.<br>Rappelez-vous que la
-        musculation est un voyage personnel et que chacun progresse à son propre rythme. Soyez patient avec
-        vous-même et célébrez vos réussites, même les plus petites. Chaque étape franchie vous rapproche de vos
-        objectifs finaux.</p>
-    <a href="https://www.passeportsante.net/fr/forme/sport/Fiche.aspx?doc=exercices-se-muscler-femme"> Quelles
-        exercices pour se muscler pour une femme ?</a>
-    <p>Pour un suivi personnalisé, n'hésitez pas me contacter par email.
-        <a href="mailto:glorieuxamandine08@gmail.com">Me contacter</a>
-    </p>
-    <footer>
-        <p>&copy; 2026 Amandine Glorieux. Tous droits réservés.</p>
-    </footer>
+        <div class="routines-grille">
+
+          <article class="routine">
+            <h3>Routine pour débutants</h3>
+            <div class="semaine" role="img" aria-label="3 jours d'entraînement sur 7">
+              <span class="jour on">Lu</span><span class="jour">Ma</span><span class="jour on">Me</span><span class="jour">Je</span><span class="jour on">Ve</span><span class="jour">Sa</span><span class="jour">Di</span>
+            </div>
+            <p><strong>3 jours par semaine, en alternant les groupes musculaires.</strong></p>
+          </article>
+
+          <article class="routine">
+            <h3>Routine intermédiaire</h3>
+            <div class="semaine" role="img" aria-label="4 jours d'entraînement sur 7">
+              <span class="jour on">Lu</span><span class="jour on">Ma</span><span class="jour">Me</span><span class="jour on">Je</span><span class="jour on">Ve</span><span class="jour">Sa</span><span class="jour">Di</span>
+            </div>
+            <p><strong>4 jours par semaine,</strong> en incluant des exercices de résistance et de cardio.</p>
+          </article>
+
+          <article class="routine">
+            <h3>Routine avancée</h3>
+            <div class="semaine" role="img" aria-label="5 jours d'entraînement sur 7">
+              <span class="jour on">Lu</span><span class="jour on">Ma</span><span class="jour on">Me</span><span class="jour on">Je</span><span class="jour on">Ve</span><span class="jour">Sa</span><span class="jour">Di</span>
+            </div>
+            <p><strong>5 jours par semaine,</strong> avec des exercices plus complexes et des charges plus lourdes.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- NUTRITION -->
+    <section class="bloc band-sauge" id="nutrition">
+      <div class="conteneur deux-colonnes">
+        <div>
+          <h2>Nutrition</h2>
+          <p class="chapeau"><span class="evidence">Une alimentation équilibrée</span> est essentielle pour soutenir vos efforts de musculation. Assurez-vous de consommer suffisamment de protéines, de glucides et de graisses saines pour favoriser la récupération musculaire et la croissance.</p>
+        </div>
+
+        <div>
+          <p>Voici quelques conseils nutritionnels :</p>
+          <ul class="nutri-liste">
+            <li>Incluez des sources de <strong>protéines maigres</strong> dans vos repas, comme le poulet, le poisson, les œufs et les légumineuses.</li>
+            <li>Consommez des <strong>glucides complexes</strong>, tels que les céréales complètes, les légumes et les fruits, pour fournir de l'énergie à votre corps.</li>
+            <li>Ne négligez pas les <strong>graisses saines</strong>, comme celles provenant des avocats, des noix et de l'huile d'olive, qui sont importantes pour la santé générale et la production d'hormones.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXERCICES -->
+    <section class="bloc exercices" id="exercices">
+      <div class="conteneur">
+        <h2>Exercices concrets</h2>
+
+        <div class="deux-colonnes">
+          <div>
+            <h3>Pour les fessiers</h3>
+            <p>Voici quelques exercices concrets pour les fessiers que vous pouvez intégrer à votre routine de musculation :</p>
+            <ul class="exos">
+              <li><span class="nom">Squats</span> Un excellent exercice pour renforcer les jambes et les fessiers.</li>
+              <li><span class="nom">Hip Thrusts</span> Cible les muscles fessiers et améliore la force du bas du corps.</li>
+              <li><span class="nom">Fentes</span> Un exercice efficace pour tonifier les jambes et les fessiers.</li>
+              <li><span class="nom">Abductions de la hanche</span> Renforce les muscles fessiers et améliore la stabilité des hanches.</li>
+            </ul>
+          </div>
+
+          <div>
+            <h3>Pour les bras et le dos</h3>
+            <p>Et pour compléter, voici les exercices que je vous recommande pour des bras tonifiés et un dos tracé :</p>
+            <ul class="exos">
+              <li><span class="nom">Curl à la poulie</span> Un exercice efficace pour renforcer les biceps.</li>
+              <li><span class="nom">Curl haltères sur un banc incliné</span> Cible les biceps.</li>
+              <li><span class="nom">Lat pull-down</span> Cible les muscles du dos et améliore la posture.</li>
+              <li><span class="nom">Face pull</span> Un exercice efficace pour renforcer les muscles de l'épaule et du dos.</li>
+              <li><span class="nom">Tirage horizontal</span> Un exercice complet pour travailler les muscles du dos et améliorer la posture.</li>
+              <li><span class="nom">Lombaire</span> Un exercice pour renforcer les muscles du bas du dos et améliorer la stabilité de la colonne vertébrale.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOTIVATION -->
+    <section class="bloc fin" id="motivation">
+      <div class="conteneur deux-colonnes">
+        <div>
+          <h2>Restez motivé</h2>
+          <p class="citation">Bonne chance dans votre aventure de musculation et profitez de chaque étape du processus !</p>
+        </div>
+
+        <div>
+          <p>En suivant ces conseils et <em>restant motivé</em>, vous pourrez progresser dans votre parcours de musculation et atteindre vos objectifs de fitness. N'oubliez pas que la patience et la persévérance sont essentielles pour obtenir des résultats durables.</p>
+          <p>Pour plus d'informations et de conseils, n'hésitez pas à consulter les ressources en ligne, à rejoindre des forums de musculation et à suivre des professionnels du fitness sur les réseaux sociaux. Vous y trouverez une mine d'informations et de soutien pour vous aider à atteindre vos objectifs.</p>
+          <p>Rappelez-vous que la musculation est un voyage personnel et que chacun progresse à son propre rythme. Soyez patient avec vous-même et célébrez vos réussites, même les plus petites. Chaque étape franchie vous rapproche de vos objectifs finaux.</p>
+          <!-- ⚠️ Remplace # par l'adresse de ta page -->
+          <p><a href="https://www.passeportsante.net/fr/forme/sport/Fiche.aspx?doc=exercices-se-muscler-femme">Quels exercices pour se muscler pour une femme ?</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="bloc band-jaune" id="contact">
+      <div class="conteneur contact">
+        <div>
+          <h2>Un suivi personnalisé</h2>
+          <p>Pour un suivi personnalisé, n'hésitez pas à me contacter par email.</p>
+        </div>
+        <!-- ⚠️ Remplace ton@email.com par ton adresse -->
+        <a class="bouton" href="mailto:glorieuxamandine08@gmail.com">Me contacter</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pied">
+    <div class="conteneur">
+      <p>© 2026 Apprendre la musculation. Ces conseils sont donnés à titre informatif : en cas de douleur ou de problème de santé, demandez l'avis d'un professionnel.</p>
+    </div>
+  </footer>
+
+  <button class="haut" id="haut" type="button" aria-label="Revenir en haut de la page">↑</button>
+
+  <script>
+    // 1. Barre de progression + bouton "haut de page"
+    const barre = document.getElementById('progress');
+    const haut = document.getElementById('haut');
+
+    function auDefilement() {
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      const progres = total > 0 ? window.scrollY / total : 0;
+      barre.style.setProperty('--p', progres);
+      haut.classList.toggle('visible', window.scrollY > 600);
+    }
+    window.addEventListener('scroll', auDefilement, { passive: true });
+    auDefilement();
+
+    haut.addEventListener('click', () => window.scrollTo({ top: 0 }));
+
+    // 2. Le lien du menu correspondant à la section visible est souligné
+    const liens = document.querySelectorAll('.topbar nav a');
+    const sections = document.querySelectorAll('main section[id]');
+
+    const suivi = new IntersectionObserver((entrees) => {
+      entrees.forEach((entree) => {
+        if (entree.isIntersecting) {
+          liens.forEach((lien) => {
+            lien.classList.toggle('actif', lien.getAttribute('href') === '#' + entree.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+
+    sections.forEach((section) => suivi.observe(section));
+
+    // 3. Les jours d'entraînement se remplissent quand la section apparaît
+    const sectionRoutines = document.querySelector('.routines');
+    const grilleRoutines = document.querySelector('.routines-grille');
+
+    new IntersectionObserver((entrees, observateur) => {
+      if (entrees[0].isIntersecting) {
+        sectionRoutines.classList.add('visible');
+        observateur.disconnect();
+      }
+    }, { threshold: 0.15 }).observe(grilleRoutines);
+  </script>
+
 </body>
-
 </html>
